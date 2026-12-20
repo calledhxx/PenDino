@@ -110,12 +110,15 @@ PenDino {
 
     blockquote_maintext = ">" (table_newline_require? table_maintext | spacesline? (list_maintext | blockquote_maintext | normal_maintext))
 
+    list_body_newline = spacesline? "\n" spacesline?
+    list_body = body (list_body_newline body)*
+
     order_in_order =
         "." order_list --NEW_SEQUENCE
         | order_list --CONTINUE
-    order_list = "." spacesline (order_in_order | unordered_list | body)
+    order_list = "." spacesline (order_in_order | unordered_list | list_body)
 
-    unordered_list = "-" spacesline (list_maintext | body)
+    unordered_list = "-" spacesline (list_maintext | list_body)
 
     list_maintext = order_list | unordered_list
 
