@@ -111,7 +111,7 @@ PenDino {
     blockquote_maintext = ">" (table_newline_require? table_maintext | spacesline? (list_maintext | blockquote_maintext | normal_maintext))
 
     list_body_newline = spacesline? "\n" spacesline?
-    list_body = body (list_body_newline body)*
+    list_body = body (list_body_newline ~list_maintext body)*
 
     order_in_order =
         "." order_list --NEW_SEQUENCE
